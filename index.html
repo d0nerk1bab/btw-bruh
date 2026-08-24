@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SiteTrade | Маркетплейс та Біржа Готових Сайтів і Веб-Бизнесу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --bg-surface: #11151f;
+      --bg-card: #171c2a;
+      --bg-card-hover: #1e2436;
+      
+      --border-color: #242c3f;
+      --border-accent: #10b981;
+      
+      --accent-green: #10b981;
+      --accent-green-hover: #059669;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-gradient: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+      
+      --text-white: #ffffff;
+      --text-gray: #94a3b8;
+      --text-muted: #64748b;
+      
+      --font-title: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Навігація */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(9, 11, 16, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-white);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--accent-gradient);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .logo span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-gray);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-white);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-green {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.55);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Hero банер */
+    .hero {
+      position: relative;
+      padding: 90px 24px 70px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.12) 0%, rgba(59, 130, 246, 0.05) 45%, transparent 70%);
+    }
+
+    .hero-container {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 30px;
+      color: var(--accent-green);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-size: clamp(36px, 5.5vw, 62px);
+      line-height: 1.18;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-gray);
+      margin-bottom: 35px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 45px;
+      margin-top: 50px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item h3 {
+      font-family: var(--font-title);
+      font-size: 32px;
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .stat-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* Каталог */
+    .container {
+      max-width: 1350px;
+      margin: 0 auto;
+      padding: 70px 24px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .section-title h2 {
+      font-family: var(--font-title);
+      font-size: clamp(26px, 3.5vw, 36px);
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--text-gray);
+      font-size: 15px;
+    }
+
+    .filter-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      flex-grow: 1;
+      max-width: 400px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-gray);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 30px;
+    }
+
+    .site-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .site-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(16, 185, 129, 0.15);
+    }
+
+    .card-img-wrap {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #0d1017;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .site-card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      color: var(--accent-green);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-gray);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .metric-item span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .metric-item strong {
+      color: var(--text-white);
+      font-size: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .card-price {
+      font-family: var(--font-title);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+
+    /* Модальне вікно */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-gray);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent-green);
+    }
+
+    /* Блок безпеки */
+    .how-it-works {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 50px 35px;
+      margin-top: 60px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 30px 22px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      color: var(--text-gray);
+      font-size: 14px;
+    }
+
+    /* Підвал */
+    footer {
+      background: #06070a;
+      border-top: 1px solid var(--border-color);
+      padding: 50px 24px 25px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-container {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">💼</div>
+        Site<span>Trade</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#catalog">Каталог сайтів</a></li>
+        <li><a href="#how-it-works">Безпечна угода</a></li>
+      </ul>
+
+      <button class="btn btn-green" onclick="openSellModal()">
+        + Продати свій сайт
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-badge">
+        <span>🔒 №1 Біржа готових сайтів та інтернет-бізнесу</span>
+      </div>
+      <h1>Купуйте та продавайте <span>готові сайти</span> безпечно</h1>
+      <p>
+        Найбільший маркетплейс готових інтернет-магазинів, лендінгів та веб-проектів. З гарантією безпечної угоди та передачі домену.
+      </p>
+
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a href="#catalog" class="btn btn-green" style="padding: 15px 34px; font-size: 16px;">
+          🔍 Переглянути сайти на продаж
+        </a>
+        <button class="btn btn-outline" style="padding: 15px 28px;" onclick="openSellModal()">
+          💰 Виставити свій сайт
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3>240+</h3>
+          <p>Активних сайтів</p>
+        </div>
+        <div class="stat-item">
+          <h3>1.4M грн</h3>
+          <p>Обсяг угод за місяць</p>
+        </div>
+        <div class="stat-item">
+          <h3>100%</h3>
+          <p>Безпека через Гаранта</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТАЛОГ -->
+  <section class="container" id="catalog">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>🔥 Актуальні сайти на продаж</h2>
+        <p>Оберіть готовий проект для інвестицій або власного бізнесу</p>
+      </div>
+      <button class="btn btn-green" onclick="openSellModal()">
+        + Додати оголошення
+      </button>
+    </div>
+
+    <!-- Фільтри -->
+    <div class="filter-bar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Пошук за назвою чи нішею..." oninput="filterSites()">
+      </div>
+
+      <div class="category-tabs">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">Всі сайти</button>
+        <button class="cat-btn" onclick="filterCategory('shop', this)">🛒 Магазини</button>
+        <button class="cat-btn" onclick="filterCategory('coffee', this)">☕ Кафе / Ресторани</button>
+        <button class="cat-btn" onclick="filterCategory('service', this)">🛠️ Послуги / Landing</button>
+        <button class="cat-btn" onclick="filterCategory('saas', this)">💻 SaaS / IT</button>
+      </div>
+    </div>
+
+    <!-- Сітка карток -->
+    <div class="market-grid" id="marketGrid">
+      
+      <!-- 1. Магазин -->
+      <div class="site-card" data-category="shop" data-title="UrbanStyle Магазин Одягу">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="Магазин">
+          <span class="card-tag">🛒 Інтернет-магазин</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">UrbanStyle - Магазин Streetwear</h3>
+            <p class="card-desc">Повністю налаштований e-commerce магазин на 500+ товарів, інтеграція з Новою Поштою та LiqPay.</p>
+          </div>
+          <div class="card-metrics">
+            <div class="metric-item">
+              <span>Дохід / міс:</span>
+              <strong>32 000 грн</strong>
+            </div>
+            <div class="metric-item">
+              <span>Відвідуваність:</span>
+              <strong>4 500 унік/міс</strong>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">18 500 грн</div>
+            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="contactSeller('UrbanStyle - Магазин Streetwear', '18 500 грн')">
+              Купити сайт
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Кав'ярня -->
+      <div class="site-card" data-category="coffee" data-title="Lite Coffee Сайт Кав'ярні">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80" alt="Кав'ярня">
+          <span class="card-tag">☕ Заклад / Доставка</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">Lite Coffee - Мережа Кав'ярень</h3>
+            <p class="card-desc">Стильний сайт з інтерактивним меню, онлайн-замовленням кави, відгуками та адаптивним дизайном.</p>
+          </div>
+          <div class="card-metrics">
+            <div class="metric-item">
+              <span>Тип:</span>
+              <strong>Готовий під ключ</strong>
+            </div>
+            <div class="metric-item">
+              <span>CMS / Стек:</span>
+              <strong>HTML5, CSS3, JS</strong>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">4 900 грн</div>
+            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="contactSeller('Lite Coffee - Мережа Кав\'ярень', '4 900 грн')">
+              Купити сайт
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. СТО -->
+      <div class="site-card" data-category="service" data-title="AutoMaster СТО та Детейлінг">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80" alt="СТО">
+          <span class="card-tag">🛠️ Послуги / Landing</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">AutoMaster - Преміум СТО</h3>
+            <p class="card-desc">Лендінг з калькулятором вартості ремонту авто, онлайн-записом на ТО та каталогом робіт.</p>
+          </div>
+          <div class="card-metrics">
+            <div class="metric-item">
+              <span>Конверсія:</span>
+              <strong>8.4% у заявку</strong>
+            </div>
+            <div class="metric-item">
+              <span>Готовність:</span>
+              <strong>100% запуск за 1 день</strong>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">6 500 грн</div>
+            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="contactSeller('AutoMaster - Преміум СТО', '6 500 грн')">
+              Купити сайт
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Як працює безпека -->
+    <div class="how-it-works" id="how-it-works">
+      <div style="text-align: center;">
+        <h2 style="font-family: var(--font-title); font-size: 30px;">🛡️ Як працює безпечна купівля та продаж?</h2>
+        <p style="color: var(--text-gray);">Всі угоди проходять через сервіс-гарант SiteTrade для 100% захисту ваших коштів</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Бронювання коштів</h3>
+          <p>Покупець вносить оплату на безпечний рахунок платформи (гарант).</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Передача сайту та домену</h3>
+          <p>Продавець передає вихідний код, базу даних, доступ до хостингу та домен.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Перевірка та виплата</h3>
+          <p>Покупець підтверджує отримання, і кошти миттєво зараховуються продавцю.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МОДАЛЬНЕ ВІКНО «ПРОДАТИ СВІЙ САЙТ» -->
+  <div class="modal-backdrop" id="sellModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size: 19px; color: #fff;">📝 Виставити сайт на продаж</h3>
+        <button onclick="closeSellModal()" style="background: transparent; border: none; color: #aaa; font-size: 22px; cursor: pointer;">✕</button>
+      </div>
+
+      <form class="modal-body" onsubmit="publishListing(event)">
+        <div class="form-group">
+          <label class="form-label">Назва сайту / проекту</label>
+          <input type="text" id="newTitle" class="form-input" placeholder="Наприклад: Магазин техніки Electro" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Категорія</label>
+          <select id="newCategory" class="form-select">
+            <option value="shop">🛒 Інтернет-магазин</option>
+            <option value="coffee">☕ Кафе / Ресторан</option>
+            <option value="service">🛠️ Послуги / Landing Page</option>
+            <option value="saas">💻 SaaS / IT Проект</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Вартість (у грн)</label>
+          <input type="number" id="newPrice" class="form-input" placeholder="10000" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Короткий опис проекту</label>
+          <textarea id="newDesc" class="form-textarea" rows="3" placeholder="Що входить у сайт, дохід, переваги..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Посилання на скріншот (URL)</label>
+          <input type="url" id="newImage" class="form-input" value="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ваш контакт (Telegram або Телефон)</label>
+          <input type="text" id="newContact" class="form-input" placeholder="@username або +380..." required>
+        </div>
+
+        <button type="submit" class="btn btn-green" style="width: 100%; padding: 14px; margin-top: 10px;">
+          🚀 Опублікувати на біржі
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Підвал -->
+  <footer>
+    <div class="footer-container">
+      <div class="logo">
+        <div class="logo-icon">💼</div>
+        Site<span>Trade</span>
+      </div>
+      <div>
+        Платформа та маркетплейс готових веб-сайтів і цифрового бізнесу.
+      </div>
+      <div>
+        Підтримка: <strong style="color: var(--accent-green);">support@sitetrade.ua</strong>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+      © 2026 SiteTrade Marketplace. Всі права захищені.
+    </div>
+  </footer>
+
+  <!-- Скрипти -->
+  <script>
+    function openSellModal() {
+      document.getElementById('sellModal').style.display = 'flex';
+    }
+
+    function closeSellModal() {
+      document.getElementById('sellModal').style.display = 'none';
+    }
+
+    function contactSeller(title, price) {
+      alert(`💬 Запит на купівлю сайту "${title}" (${price}) надіслано! Менеджер-Гарант зв'яжеться з вами для безпечного оформлення.`);
+    }
+
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.site-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-category') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function filterSites() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.site-card');
+
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        if (title.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function publishListing(e) {
+      e.preventDefault();
+
+      const title = document.getElementById('newTitle').value;
+      const category = document.getElementById('newCategory').value;
+      const price = Number(document.getElementById('newPrice').value).toLocaleString('uk-UA') + ' грн';
+      const desc = document.getElementById('newDesc').value;
+      const img = document.getElementById('newImage').value || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80';
+
+      const categoryNames = {
+        shop: '🛒 Інтернет-магазин',
+        coffee: '☕ Кафе / Ресторан',
+        service: '🛠️ Послуги / Landing',
+        saas: '💻 SaaS / IT'
+      };
+
+      const newCard = document.createElement('div');
+      newCard.className = 'site-card';
+      newCard.setAttribute('data-category', category);
+      newCard.setAttribute('data-title', title);
+      newCard.innerHTML = `
+        <div class="card-img-wrap">
+          <img src="${img}" alt="${title}">
+          <span class="card-tag">${categoryNames[category] || 'Нове'}</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3 class="card-title">${title}</h3>
+            <p class="card-desc">${desc}</p>
+          </div>
+          <div class="card-metrics">
+            <div class="metric-item">
+              <span>Статус:</span>
+              <strong style="color: var(--accent-green);">Перевірено</strong>
+            </div>
+            <div class="metric-item">
+              <span>Гарантія:</span>
+              <strong>100% безпека</strong>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">${price}</div>
+            <button class="btn btn-outline" style="padding: 8px 16px;" onclick="contactSeller('${title}', '${price}')">
+              Купити сайт
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('marketGrid').prepend(newCard);
+      closeSellModal();
+      alert('🎉 Вітаємо! Ваш сайт успішно виставлено на продаж на маркетплейсі SiteTrade!');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
